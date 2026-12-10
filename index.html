@@ -3,190 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Karthikeya — Computer Science student at SASTRA University, exploring software development, AI and open source.">
-  <title>Karthikeya | Developer Portfolio</title>
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Mohan Sai Karthikeya Modukuri — first-year Computer Science and Engineering student at SASTRA Deemed University.">
+  <title>Karthikeya | Portfolio</title>
   <style>
     :root {
-      --bg: #090d18;
-      --panel: #111827;
-      --panel2: #151f31;
-      --text: #edf2fb;
-      --muted: #a5b0c2;
-      --line: rgba(255,255,255,.10);
-      --blue: #60a5fa;
-      --cyan: #55d6d1;
-      --purple: #a78bfa;
-      --green: #86efac;
-      --shadow: 0 24px 70px rgba(0,0,0,.28);
+      --bg:#090d18; --panel:#111827; --panel2:#17243a; --text:#edf2fb;
+      --muted:#a5b0c2; --line:rgba(255,255,255,.10); --cyan:#55d6d1;
+      --blue:#7dd3fc; --purple:#a78bfa; --shadow:0 24px 70px rgba(0,0,0,.28);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: var(--text);
-      background:
-        radial-gradient(ellipse at 12% 0%, rgba(59,130,246,.17), transparent 34rem),
-        radial-gradient(ellipse at 92% 18%, rgba(139,92,246,.14), transparent 30rem),
-        var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{
+      margin:0;color:var(--text);line-height:1.65;
+      background:radial-gradient(ellipse at 12% 0%,rgba(59,130,246,.17),transparent 34rem),
+                 radial-gradient(ellipse at 92% 18%,rgba(139,92,246,.14),transparent 30rem),var(--bg);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 22px 0; border-bottom: 1px solid var(--line);
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
+    .nav{display:flex;align-items:center;justify-content:flex-end;padding:22px 0;border-bottom:1px solid var(--line)}
+    .navlinks{display:flex;flex-wrap:wrap;gap:24px;color:var(--muted);font-size:.92rem}
+    .navlinks a:hover,.text-link:hover{color:white}
+    .hero{min-height:560px;display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center;padding:82px 0 76px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#b9c8df;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:999px;padding:7px 13px;font-size:.83rem}
+    .dot{width:8px;height:8px;background:#4ade80;border-radius:50%;box-shadow:0 0 14px #4ade80}
+    h1{font-size:clamp(3rem,7vw,5.4rem);line-height:1.02;letter-spacing:-.065em;margin:24px 0 16px}
+    .gradient{background:linear-gradient(100deg,#7dd3fc 5%,#a78bfa 55%,#f0abfc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{max-width:650px;color:var(--muted);font-size:1.12rem;margin:0 0 28px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 17px;border-radius:12px;font-weight:700;font-size:.94rem;border:1px solid transparent;transition:transform .2s,filter .2s,border-color .2s;cursor:pointer}
+    .btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+    .btn-primary{color:#07111d;background:linear-gradient(110deg,#7dd3fc,#a5b4fc)}
+    .btn-github{color:white;background:#24292f;border-color:#414955}
+    .btn-linkedin{color:white;background:#0a66c2}
+    .btn-resume{color:white;background:linear-gradient(110deg,#7657d5,#9b72e8)}
+    .btn svg{width:19px;height:19px;flex:0 0 auto}
+    .hero-card{position:relative;padding:28px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(30,41,59,.88),rgba(17,24,39,.8));box-shadow:var(--shadow);overflow:hidden}
+    .hero-card:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:rgba(96,165,250,.18);filter:blur(55px);right:-65px;top:-70px}
+    .avatar{width:108px;height:108px;border-radius:28px;display:grid;place-items:center;font-size:2.4rem;font-weight:850;color:#101827;background:linear-gradient(135deg,#7dd3fc,#a78bfa 70%,#f0abfc);margin-bottom:22px;position:relative}
+    .hero-card h2{font-size:1.2rem;margin:0 0 5px;position:relative}
+    .hero-card .sub{color:var(--muted);font-size:.93rem;margin:0;position:relative}
+    .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px;position:relative}
+    .stat{padding:13px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px}
+    .stat strong{display:block;font-size:1.08rem}
+    .stat span{color:var(--muted);font-size:.78rem}
+    .cgpa-stat-content{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px}
+    .cgpa-number{font-variant-numeric:tabular-nums;font-size:1.22rem!important;letter-spacing:-.02em}
+    .cgpa-gauge{width:88px;height:56px;flex:0 0 88px;overflow:visible}
+    .cgpa-gauge-track,.cgpa-gauge-fill{fill:none;stroke-width:9;stroke-linecap:round}
+    .cgpa-gauge-track{stroke:rgba(255,255,255,.18)}
+    .cgpa-gauge-fill{stroke:#4ade80;stroke-dasharray:245.04;stroke-dashoffset:245.04;transition:none;filter:drop-shadow(0 0 6px rgba(74,222,128,.5))}
+    .cgpa-gauge-dot{fill:#86efac;stroke:#10251a;stroke-width:3;filter:drop-shadow(0 0 5px rgba(74,222,128,.7))}
+    @media(prefers-reduced-motion:reduce){.cgpa-gauge-fill,.cgpa-gauge-dot{filter:none}}
+    section{padding:62px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
+    .kicker{color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800}
+    h2.section-title{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.045em;margin:5px 0 0;line-height:1.15}
+    .section-note{color:var(--muted);max-width:440px;margin:0;font-size:.95rem}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project{min-height:260px;padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(21,31,49,.96),rgba(13,19,32,.96));display:flex;flex-direction:column;box-shadow:0 14px 40px rgba(0,0,0,.13);transition:transform .22s,border-color .22s}
+    .project:hover{transform:translateY(-5px);border-color:rgba(125,211,252,.42)}
+    .project-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .project-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:rgba(96,165,250,.13);color:#93c5fd;font-size:1.35rem}
+    .tag{color:#c4b5fd;border:1px solid rgba(167,139,250,.25);background:rgba(167,139,250,.08);padding:5px 9px;border-radius:999px;font-size:.72rem}
+    .project h3{font-size:1.3rem;margin:19px 0 7px}
+    .project p{color:var(--muted);margin:0 0 20px;font-size:.94rem}
+    .project-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+    .chip,.skill{font-size:.82rem;color:#dbeafe;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+    .skills{display:flex;flex-wrap:wrap;gap:11px}
+    .interest-box,.education-item,.resume-panel{padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(17,24,39,.72)}
+    .interest-box p,.education-item p,.resume-panel p{margin:0;color:var(--muted)}
+    .education-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .education-item h3{margin:0 0 6px;font-size:1.08rem}
+    .education-item .meta{font-size:.85rem;color:var(--cyan);margin-bottom:10px}
+    .resume-panel{display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .resume-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn-outline{border-color:var(--line);background:rgba(255,255,255,.05);color:var(--text)}
+    .contact{border:1px solid rgba(125,211,252,.2);border-radius:24px;padding:30px;background:linear-gradient(120deg,rgba(30,64,175,.17),rgba(88,28,135,.15));display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .contact h2{margin:0 0 8px;font-size:1.8rem;letter-spacing:-.04em}
+    .contact p{color:var(--muted);margin:0}
+    .contact-links{display:flex;flex-direction:column;gap:10px;min-width:270px}
+    .copy-btn{border:0;background:transparent;color:#dbeafe;text-align:left;padding:0;cursor:pointer;overflow-wrap:anywhere}
+    .copy-btn:hover{color:white;text-decoration:underline}
+    .text-link{color:#dbeafe;overflow-wrap:anywhere}
+    .copy-status{min-height:1.3em;color:var(--cyan);font-size:.82rem}
+    footer{border-top:1px solid var(--line);padding:24px 0 35px;color:#8290a5;font-size:.85rem}
+    footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .resume-view{max-width:850px;margin:55px auto;padding:36px;border:1px solid var(--line);border-radius:20px;background:rgba(17,24,39,.85)}
+    .resume-view h1{font-size:2.6rem;margin:0 0 8px}
+    .resume-view h2{font-size:1.2rem;color:#8bd7f5;border-bottom:1px solid var(--line);padding-bottom:7px;margin-top:28px}
+    .resume-view p,.resume-view li{color:var(--muted)}
+    .resume-view .resume-toplinks{display:flex;flex-wrap:wrap;gap:14px;margin:15px 0}
+    @media(max-width:780px){
+      .hero{grid-template-columns:1fr;gap:30px;padding:65px 0 45px}.hero-card{max-width:460px}
+      .projects,.education-list{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}
+      .contact,.resume-panel{align-items:start;flex-direction:column}.contact-links{min-width:0}
     }
-    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
-    .brand span { color: var(--cyan); }
-    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
-    .navlinks a:hover { color: white; }
-    .hero {
-      min-height: 560px; display: grid; grid-template-columns: 1.35fr .65fr;
-      gap: 48px; align-items: center; padding: 82px 0 76px;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px; color: #b9c8df;
-      border: 1px solid var(--line); background: rgba(255,255,255,.035);
-      border-radius: 999px; padding: 7px 13px; font-size: .83rem;
-    }
-    .dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 14px #4ade80; }
-    h1 { font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -.065em; margin: 24px 0 16px; }
-    .gradient {
-      background: linear-gradient(100deg, #7dd3fc 5%, #a78bfa 55%, #f0abfc 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero p { max-width: 650px; color: var(--muted); font-size: 1.12rem; margin: 0 0 28px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 12px 17px; border-radius: 12px; font-weight: 700; font-size: .94rem;
-      border: 1px solid transparent; transition: transform .2s, filter .2s, border-color .2s;
-    }
-    .btn:hover { transform: translateY(-3px); filter: brightness(1.12); }
-    .btn-primary { color: #07111d; background: linear-gradient(110deg, #7dd3fc, #a5b4fc); }
-    .btn-github { color: white; background: #24292f; border-color: #414955; }
-    .btn-linkedin { color: white; background: #0a66c2; }
-    .btn-mail { color: white; background: #374151; border-color: #536174; }
-    .btn svg { width: 19px; height: 19px; flex: 0 0 auto; }
-    .hero-card {
-      position: relative; padding: 28px; border: 1px solid var(--line); border-radius: 26px;
-      background: linear-gradient(145deg, rgba(30,41,59,.88), rgba(17,24,39,.8));
-      box-shadow: var(--shadow); overflow: hidden;
-    }
-    .hero-card:before {
-      content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%;
-      background: rgba(96,165,250,.18); filter: blur(55px); right: -65px; top: -70px;
-    }
-    .avatar {
-      width: 108px; height: 108px; border-radius: 28px; display: grid; place-items: center;
-      font-size: 2.4rem; font-weight: 850; color: #101827;
-      background: linear-gradient(135deg, #7dd3fc, #a78bfa 70%, #f0abfc);
-      margin-bottom: 22px; position: relative;
-    }
-    .hero-card h2 { font-size: 1.2rem; margin: 0 0 5px; position: relative; }
-    .hero-card .sub { color: var(--muted); font-size: .93rem; margin: 0; position: relative; }
-    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; position: relative; }
-    .stat { padding: 13px; background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 14px; }
-    .stat strong { display: block; font-size: 1.08rem; }
-    .stat span { color: var(--muted); font-size: .78rem; }
-    section { padding: 62px 0; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
-    .kicker { color: var(--cyan); font-size: .78rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
-    h2.section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.045em; margin: 5px 0 0; line-height: 1.15; }
-    .section-note { color: var(--muted); max-width: 440px; margin: 0; font-size: .95rem; }
-    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .project {
-      min-height: 260px; padding: 25px; border: 1px solid var(--line); border-radius: 20px;
-      background: linear-gradient(145deg, rgba(21,31,49,.96), rgba(13,19,32,.96));
-      display: flex; flex-direction: column; box-shadow: 0 14px 40px rgba(0,0,0,.13);
-      transition: transform .22s, border-color .22s;
-    }
-    .project:hover { transform: translateY(-5px); border-color: rgba(125,211,252,.42); }
-    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .project-icon {
-      width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px;
-      background: rgba(96,165,250,.13); color: #93c5fd; font-size: 1.35rem;
-    }
-    .tag { color: #c4b5fd; border: 1px solid rgba(167,139,250,.25); background: rgba(167,139,250,.08); padding: 5px 9px; border-radius: 999px; font-size: .72rem; }
-    .project h3 { font-size: 1.3rem; margin: 19px 0 7px; }
-    .project p { color: var(--muted); margin: 0 0 20px; font-size: .94rem; }
-    .project-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-    .chip { font-size: .76rem; color: #cbd5e1; background: rgba(255,255,255,.055); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; }
-    .skills { display: flex; flex-wrap: wrap; gap: 11px; }
-    .skill {
-      padding: 11px 15px; border: 1px solid var(--line); border-radius: 12px;
-      background: rgba(255,255,255,.04); color: #dbeafe; font-weight: 600; font-size: .9rem;
-    }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .about-box {
-      padding: 24px; border: 1px solid var(--line); border-radius: 18px;
-      background: rgba(17,24,39,.72);
-    }
-    .about-box h3 { margin: 0 0 9px; font-size: 1.12rem; }
-    .about-box p { margin: 0; color: var(--muted); }
-    .contact {
-      border: 1px solid rgba(125,211,252,.2); border-radius: 24px; padding: 30px;
-      background: linear-gradient(120deg, rgba(30,64,175,.17), rgba(88,28,135,.15));
-      display: flex; justify-content: space-between; align-items: center; gap: 25px;
-    }
-    .contact h2 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -.04em; }
-    .contact p { color: var(--muted); margin: 0; }
-    .contact-links { display: flex; flex-direction: column; gap: 10px; min-width: 245px; }
-    .contact-link { color: #dbeafe; overflow-wrap: anywhere; }
-    footer { border-top: 1px solid var(--line); padding: 24px 0 35px; color: #8290a5; font-size: .85rem; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; gap: 30px; padding: 65px 0 45px; }
-      .hero-card { max-width: 460px; }
-      .navlinks { gap: 13px; font-size: .82rem; }
-      .projects, .about-grid { grid-template-columns: 1fr; }
-      .section-head { align-items: start; flex-direction: column; }
-      .contact { align-items: start; flex-direction: column; }
-      .contact-links { min-width: 0; }
-    }
-    @media (max-width: 480px) {
-      .wrap { width: min(100% - 28px, 1080px); }
-      .nav { align-items: flex-start; flex-direction: column; gap: 12px; }
-      .navlinks { flex-wrap: wrap; }
-      h1 { font-size: 3.25rem; }
-      .btn { width: 100%; }
-      .contact { padding: 22px; }
+    @media(max-width:480px){
+      .wrap{width:min(100% - 28px,1080px)}.nav{justify-content:flex-start}.navlinks{gap:13px;font-size:.82rem}
+      h1{font-size:3.25rem}.btn{width:100%}.contact{padding:22px}.hero-card{padding:22px}
+      .resume-view{padding:22px;margin:25px auto}
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#home">K<span>.</span></a>
       <div class="navlinks">
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#education">Education</a>
+        <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
 
-    <main>
+    <main id="portfolio">
       <header class="hero" id="home">
         <div>
           <div class="eyebrow"><span class="dot"></span> First-year CSE student · SASTRA University</div>
           <h1>Hi, I'm<br><span class="gradient">Karthikeya.</span></h1>
-          <p>
-            I’m a Computer Science student interested in programming, artificial intelligence,
-            and building useful technology. I enjoy learning by creating projects and exploring
-            how software can solve real-world problems.
-          </p>
+          <p class="hero-copy">I’m a Computer Science student who enjoys learning new things and building useful projects. I’m curious about technology and always looking for opportunities to grow through hands-on experience.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-github" href="https://github.com/Mohan-Sai-Karthikeya" target="_blank" rel="noopener noreferrer" aria-label="Open my GitHub profile in a new tab">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
-              GitHub
+            <a class="btn btn-github" href="https://github.com/Mohan-Sai-Karthikeya" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub in a new tab">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>GitHub
             </a>
-            <!-- LinkedIn profile -->
             <a class="btn btn-linkedin" href="https://www.linkedin.com/in/mohan-sai-karthikeya-modukuri-8268bb422/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn in a new tab">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8.1 18.7H5.15V9.2H8.1v9.5ZM6.62 7.9a1.71 1.71 0 1 1 .02-3.42 1.71 1.71 0 0 1-.02 3.42ZM18.8 18.7h-2.94v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7H9.62V9.2h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.54 1.95 3.54 4.49v5.23Z"/></svg>
-              LinkedIn
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8.1 18.7H5.15V9.2H8.1v9.5ZM6.62 7.9a1.71 1.71 0 1 1 .02-3.42 1.71 1.71 0 0 1-.02 3.42ZM18.8 18.7h-2.94v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7H9.62V9.2h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.54 1.95 3.54 4.49v5.23Z"/></svg>LinkedIn
+            </a>
+            <a class="btn btn-resume" href="?view=resume" target="_blank" rel="noopener noreferrer" aria-label="Open online resume in a new tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>View my Resume
             </a>
           </div>
         </div>
@@ -194,64 +144,104 @@
         <aside class="hero-card">
           <div class="avatar" aria-label="Karthikeya initials">MK</div>
           <h2>Mohan Sai Karthikeya Modukuri</h2>
-          <p class="sub">Computer Science & Engineering</p>
+          <p class="sub">Computer Science &amp; Engineering</p>
           <div class="mini-stats">
-            <div class="stat"><strong>01</strong><span>Year of study</span></div>
-            <div class="stat"><strong>SASTRA</strong><span>Deemed University</span></div>
+            <div class="stat cgpa-stat">
+              <div class="cgpa-stat-content">
+                <strong class="cgpa-number" id="cgpa-value">0.00</strong>
+                <svg class="cgpa-gauge" viewBox="0 0 180 112" role="img" aria-label="CGPA progress meter">
+                  <path class="cgpa-gauge-track" d="M 12 88 A 78 78 0 0 1 168 88"/>
+                  <path class="cgpa-gauge-fill" id="cgpa-gauge-fill" d="M 12 88 A 78 78 0 0 1 168 88"/>
+                  <circle class="cgpa-gauge-dot" id="cgpa-gauge-dot" cx="12" cy="88" r="6"/>
+                </svg>
+              </div>
+              <span>CGPA</span>
+            </div>
+            <div class="stat"><strong>First year</strong><span>First semester</span></div>
           </div>
         </aside>
       </header>
 
-      <section id="projects">
-        <div class="section-head">
-          <div><div class="kicker">Selected work</div><h2 class="section-title">Featured Projects</h2></div>
-          <p class="section-note">A few projects and ideas from my learning journey. More work will be added as I build.</p>
-        </div>
-        <div class="projects">
-          <article class="project">
-            <div class="project-top"><div class="project-icon">🌱</div><span class="tag">AI · Agriculture</span></div>
-            <h3>AgriLink.ai</h3>
-            <p>An AI-powered agricultural decision-support concept designed to help farmers explore crop suitability, crop care, and market-informed decisions.</p>
-            <div class="project-foot"><span class="chip">Python</span><span class="chip">Machine Learning</span><span class="chip">Agriculture</span></div>
-          </article>
-          <article class="project">
-            <div class="project-top"><div class="project-icon">🌾</div><span class="tag">Prototype</span></div>
-            <h3>BetterHarvest</h3>
-            <p>An agricultural technology prototype bringing together crop recommendations, crop-care guidance, and market insights in one workflow.</p>
-            <div class="project-foot"><span class="chip">Python</span><span class="chip">Data Analysis</span><span class="chip">Scikit-learn</span></div>
-          </article>
-        </div>
-      </section>
+
 
       <section id="skills">
         <div class="section-head">
-          <div><div class="kicker">What I'm learning</div><h2 class="section-title">Skills & Interests</h2></div>
-          <p class="section-note">A growing toolkit — I’m focused on strengthening fundamentals and learning through practice.</p>
+          <div><div class="kicker">What I'm learning</div><h2 class="section-title">Skills</h2></div>
         </div>
-        <div class="skills">
-          <span class="skill">C Programming</span>
-          <span class="skill">Python</span>
-          <span class="skill">HTML & CSS</span>
-          <span class="skill">Git & GitHub</span>
-          <span class="skill">AI / ML Fundamentals</span>
-          <span class="skill">Data Analysis</span>
-          <span class="skill">Linux · Exploring</span>
-          <span class="skill">Open Source · Exploring</span>
+        <div class="skills"><span class="skill">C Programming</span></div>
+      </section>
+
+      <section id="interests">
+        <div class="section-head">
+          <div><div class="kicker">Beyond the classroom</div><h2 class="section-title">Interests</h2></div>
+        </div>
+        <article class="interest-box">
+          <p>I’m passionate about learning, experimenting and building. I enjoy exploring how different areas of computer science connect, trying new tools, and turning what I learn into practical projects. I’m currently developing my fundamentals and looking forward to growing through collaboration and open-source contributions.</p>
+          <ul class="interest-list">
+            <li>Python programming</li>
+            <li>Data analysis</li>
+            <li>Artificial intelligence</li>
+            <li>Open-source contributions</li>
+            <li>Linux</li>
+            <li>FastAPI &amp; REST APIs</li>
+            <li>SQL</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="education">
+        <div class="section-head">
+          <div><div class="kicker">Academic background</div><h2 class="section-title">Education</h2></div>
+        </div>
+        <div class="education-list">
+          <article class="education-item">
+            <h3>B.Tech — Computer Science and Engineering (Core)</h3>
+            <div class="meta">Currently pursuing</div>
+            <p>SASTRA Deemed University</p>
+          </article>
+          <article class="education-item">
+            <h3>Class 10 and Class 12</h3>
+            <div class="meta">Completed</div>
+            <p>Narayana · Vijayawada, Andhra Pradesh</p>
+          </article>
         </div>
       </section>
 
-      <section id="about">
+      <section id="resume">
         <div class="section-head">
-          <div><div class="kicker">A little about me</div><h2 class="section-title">About & Education</h2></div>
+          <div><div class="kicker">My qualifications</div><h2 class="section-title">Resume</h2></div>
+          <p class="section-note">View the web version or download a PDF copy.</p>
         </div>
-        <div class="about-grid">
-          <article class="about-box">
-            <h3>Education</h3>
-            <p>I’m a first-year B.Tech student in Computer Science and Engineering at SASTRA Deemed University. I’m building a strong foundation in programming and core computing concepts.</p>
+        <div class="resume-panel">
+          <div>
+            <h3 style="margin:0 0 6px">Mohan Sai Karthikeya Modukuri</h3>
+            <p>Computer Science and Engineering student · SASTRA Deemed University</p>
+          </div>
+          <div class="resume-actions">
+            <a class="btn btn-resume" href="?view=resume" target="_blank" rel="noopener noreferrer">View Online Resume ↗</a>
+            <a class="btn btn-outline" href="resume.pdf" download>Download PDF ↓</a>
+          </div>
+        </div>
+        <p class="section-note" style="margin-top:12px">To enable the PDF download, place your final resume file in this repository and name it <strong>resume.pdf</strong>.</p>
+      </section>
+
+      <section id="projects">
+        <div class="section-head">
+          <div><div class="kicker">Selected work</div><h2 class="section-title">Featured Projects</h2></div>
+          <p class="section-note">A couple of projects from my learning journey. I’m continuing to improve them as I learn.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top"><div class="project-icon">🌱</div><span class="tag">AI-assisted · Agriculture</span></div>
+            <h3>AgriLink.ai</h3>
+            <p>An AI-assisted agricultural decision-support system concept for exploring crop suitability, crop-care guidance and market-informed farming decisions.</p>
+            <div class="project-foot"><span class="chip">Python</span><span class="chip">Machine Learning</span><span class="chip">Agriculture</span></div>
           </article>
-          <article class="about-box">
-            <h3>Interests</h3>
-            <p>I’m interested in software development, AI and machine learning, open-source contributions, Linux, and using technology to address practical problems.</p>
+          <article class="project">
+            <div class="project-top"><div class="project-icon">🌾</div><span class="tag">AI-assisted prototype</span></div>
+            <h3>BetterHarvest</h3>
+            <p>An agricultural prototype combining SmartCrop recommendations, CropCare guidance and MarketSense insights in one workflow.</p>
+            <div class="project-foot"><span class="chip">Python</span><span class="chip">Data Analysis</span><span class="chip">Scikit-learn</span></div>
           </article>
         </div>
       </section>
@@ -261,19 +251,132 @@
           <div>
             <div class="kicker">Get in touch</div>
             <h2>Let's connect.</h2>
-            <p>Have an idea, opportunity, or interesting project? Feel free to reach out.</p>
+            <p>Open to learning, collaboration and interesting conversations.</p>
+            <div class="copy-status" id="copy-status" aria-live="polite"></div>
           </div>
           <div class="contact-links">
-            <a class="contact-link" href="mailto:mohansaikarthikeyamodukuri@gmail.com">✉ mohansaikarthikeyamodukuri@gmail.com</a>
-            <a class="contact-link" href="tel:+919491236126">☎ +91 94912 36126</a>
-            <a class="contact-link" href="https://github.com/Mohan-Sai-Karthikeya" target="_blank" rel="noopener noreferrer">↗ github.com/Mohan-Sai-Karthikeya</a>
+            <button class="copy-btn" type="button" data-copy="mohansaikarthikeyamodukuri@gmail.com">✉ mohansaikarthikeyamodukuri@gmail.com</button>
+            <button class="copy-btn" type="button" data-copy="+91 94912 36126">☎ +91 94912 36126</button>
+            <a class="text-link" href="https://www.linkedin.com/in/mohan-sai-karthikeya-modukuri-8268bb422/" target="_blank" rel="noopener noreferrer">↗ LinkedIn profile</a>
+            <a class="text-link" href="https://github.com/Mohan-Sai-Karthikeya" target="_blank" rel="noopener noreferrer">↗ GitHub profile</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer><div class="wrap"><span>© <span id="year"></span> Karthikeya. Built with curiosity.</span><a href="#home">Back to top ↑</a></div></footer>
+    <footer><div class="wrap"><span>© <span id="year"></span> Karthikeya. Learning, building and growing.</span><a href="#home">Back to top ↑</a></div></footer>
   </div>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+  <script>
+    // CGPA is displayed on a 10-point scale.
+    const TARGET_CGPA = 9.00;
+    const cgpaElement = document.getElementById("cgpa-value");
+    const cgpaGauge = document.getElementById("cgpa-gauge-fill");
+    const cgpaDot = document.getElementById("cgpa-gauge-dot");
+    const gaugeLength = 245.04;
+
+    if (
+      typeof TARGET_CGPA === "number" &&
+      Number.isFinite(TARGET_CGPA) &&
+      TARGET_CGPA >= 0 &&
+      TARGET_CGPA <= 10 &&
+      cgpaElement &&
+      cgpaGauge &&
+      cgpaDot
+    ) {
+      const delay = 500;
+      const duration = 1900;
+      const finalProgress = TARGET_CGPA / 10;
+
+      cgpaGauge.style.strokeDasharray = String(gaugeLength);
+      cgpaGauge.style.strokeDashoffset = String(gaugeLength);
+
+      window.setTimeout(() => {
+        const start = performance.now();
+
+        function animateCGPA(now) {
+          const linearProgress = Math.min((now - start) / duration, 1);
+          const easedProgress = 1 - Math.pow(1 - linearProgress, 3);
+          const currentValue = TARGET_CGPA * easedProgress;
+          const meterProgress = finalProgress * easedProgress;
+
+          cgpaElement.textContent = currentValue.toFixed(2);
+          cgpaGauge.style.strokeDashoffset = String(
+            gaugeLength * (1 - meterProgress)
+          );
+
+          // Keep the endpoint dot synchronized with the semicircle fill.
+          const angle = Math.PI * (1 - meterProgress);
+          const dotX = 90 + 78 * Math.cos(angle);
+          const dotY = 88 - 78 * Math.sin(angle);
+          cgpaDot.setAttribute("cx", dotX.toFixed(2));
+          cgpaDot.setAttribute("cy", dotY.toFixed(2));
+
+          if (linearProgress < 1) {
+            requestAnimationFrame(animateCGPA);
+          } else {
+            cgpaElement.textContent = TARGET_CGPA.toFixed(2);
+            cgpaGauge.style.strokeDashoffset = String(
+              gaugeLength * (1 - finalProgress)
+            );
+          }
+        }
+
+        requestAnimationFrame(animateCGPA);
+      }, delay);
+    }
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll("[data-copy]").forEach(button => {
+      button.addEventListener("click", async () => {
+        const value = button.dataset.copy;
+        const status = document.getElementById("copy-status");
+        try {
+          await navigator.clipboard.writeText(value);
+          status.textContent = "Copied to clipboard: " + value;
+        } catch (error) {
+          status.textContent = "Copy unavailable in this browser. Please select and copy: " + value;
+        }
+      });
+    });
+
+    // The same HTML file serves as the online resume when opened with ?view=resume.
+    if (new URLSearchParams(window.location.search).get("view") === "resume") {
+      document.title = "Resume | Mohan Sai Karthikeya Modukuri";
+      document.getElementById("portfolio").innerHTML = `
+        <article class="resume-view">
+          <div class="kicker">Curriculum Vitae</div>
+          <h1>Mohan Sai Karthikeya Modukuri</h1>
+          <p>First-year B.Tech student · Computer Science and Engineering (Core) · SASTRA Deemed University</p>
+          <div class="resume-toplinks">
+            <a class="text-link" href="https://github.com/Mohan-Sai-Karthikeya" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="text-link" href="https://www.linkedin.com/in/mohan-sai-karthikeya-modukuri-8268bb422/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <span>mohansaikarthikeyamodukuri@gmail.com</span>
+            <span>+91 94912 36126</span>
+          </div>
+          <h2>Profile</h2>
+          <p>First-year Computer Science and Engineering student at SASTRA Deemed University. Currently strengthening programming fundamentals, learning through hands-on projects and exploring opportunities to contribute to open source.</p>
+          <h2>Education</h2>
+          <p><strong>B.Tech — Computer Science and Engineering (Core)</strong><br>SASTRA Deemed University · Currently pursuing</p>
+          <p><strong>Class 10 and Class 12</strong><br>Narayana · Vijayawada, Andhra Pradesh · Completed</p>
+          <h2>Technical Skills</h2>
+          <ul><li>C Programming</li></ul>
+          <h2>Interests</h2>
+          <p>Passionate about continuous learning, experimenting with technology and building useful projects.</p>
+          <ul>
+            <li>Python programming and software development</li>
+            <li>AI/ML fundamentals and data analysis</li>
+            <li>Linux and command-line tools</li>
+            <li>Open source, collaborative development and GitHub</li>
+            <li>APIs, backend development, FastAPI and SQL</li>
+          </ul>
+          <h2>Projects</h2>
+          <p><strong>AgriLink.ai</strong> — AI-assisted agricultural decision-support system concept for crop suitability, crop-care guidance and market-informed decisions.</p>
+          <p><strong>BetterHarvest</strong> — AI-assisted agricultural prototype combining crop recommendations, crop-care guidance and market insights.</p>
+          <p style="margin-top:32px"><a class="btn btn-outline" href="./">← Back to portfolio</a></p>
+        </article>`;
+    }
+  </script>
 </body>
 </html>
